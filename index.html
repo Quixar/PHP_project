@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proiect: Agenție de Turism "TourPro"</title>
+</head>
+<body>
+
+    <header>
+        <h1>Managementul agenției de turism</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#architecture">Arhitectură</a></li>
+            <li><a href="#implementation">Implementare și UML</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <main>
+
+            <section id="architecture">
+                <h2>Descrierea arhitecturii</h2>
+                
+                <h3>Roluri</h3>
+                <ol>
+                    <li><strong>Client (Oaspete/Utilizator înregistrat):</strong>
+                        <ul>
+                            <li>Caută tururi (după destinație, dată, preț, tip).</li>
+                            <li>Vizionează informații detaliate despre tururi, hoteluri și transport.</li>
+                            <li>Se înregistrează și își gestionează profilul.</li>
+                            <li>Rezervă tururi și (opțional) efectuează plata.</li>
+                            <li>Lasă recenzii pentru tururi.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Agent de turism (Manager):</strong>
+                        <ul>
+                            <li>Gestionează catalogul de tururi (CRUD: Create, Read, Update, Delete).</li>
+                            <li>Gestionează entitățile conexe (destinații, hoteluri, transport).</li>
+                            <li>Procesează rezervările clienților (confirmă, anulează).</li>
+                            <li>Comunică cu clienții cu privire la comenzile lor.</li>
+                            <li>Generează rapoarte de bază privind vânzările.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Administrator:</strong>
+                        <ul>
+                            <li>Deține toate drepturile unui Agent de turism.</li>
+                            <li>Gestionează conturile de utilizator (clienți și agenți).</li>
+                            <li>Configurează parametrii sistemului (categorii, metode de plată).</li>
+                            <li>Vizionează analize extinse și jurnalele (log-urile) sistemului.</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h3>Entități principale</h3>
+                <ul>
+                    <li><code>User</code>: (id, login, password_hash, email, name, role [client, agent, admin])</li>
+                    <li><code>Tour</code>: (id, title, description, start_date, end_date, price, max_persons, destination_id)</li>
+                    <li><code>Destination</code>: (id, country, city, description, photo_url)</li>
+                    <li><code>Hotel</code>: (id, name, stars, description, destination_id)</li>
+                    <li><code>Booking</code>: (id, tour_id, user_id, booking_date, status [pending, confirmed, cancelled], total_price)</li>
+                    <li><code>Review</code>: (id, tour_id, user_id, rating (1-5), comment_text, created_at)</li>
+                    <li><code>Transport</code>: (id, type [flight, bus], company, departure_time, arrival_time, tour_id)</li>
+                </ul>
+
+              <h3>Procese cheie</h3>
+                <ol>
+                    <li><b>Înregistrare și Autentificare:</b> Utilizatorul își creează un cont nou folosind un e-mail și o parolă. Sistemul salvează aceste date în siguranță. Ulterior, utilizatorul se poate întoarce și se poate conecta (autentifica) pentru a-și accesa contul.</li>
+                    <li><b>Căutarea unui tur:</b> Un client (chiar și neînregistrat) poate folosi filtrele de pe site (cum ar fi destinația, data sau prețul) pentru a găsi tururile care îl interesează. Sistemul îi va afișa o listă cu rezultatele potrivite.</li>
+                    <li><b>Procesul de rezervare:</b> Când un client apasă butonul "Rezervă", sistemul înregistrează această cerere. Un manager este notificat și poate vedea noua rezervare. După ce managerul o verifică și o "confirmă".</li>
+                    <li><b>Gestionarea tururilor (pentru Manager):</b> Managerul are acces la un panou de administrare special. De acolo, el poate adăuga tururi noi, poate modifica informațiile celor existente (de exemplu, prețul sau descrierea) sau poate șterge tururile care nu mai sunt disponibile.</li>
+                </ol>
+            </section>
+
+            <section id="implementation">
+                <h2>Diagrame UML (Descriere textuală)</h3>
+
+                <h4>1. Diagrama cazurilor de utilizare (Use Case Diagram)</h4>
+
+                <img src="img/use_case.png" alt="Diagrama cazurilor de utilizare" style="max-width:100%; height:auto;">
+ 
+
+                <h4>2. Diagrama de clase (Class Diagram)</h4>
+                <img src="img/class_diagram.png" alt="Diagrama de clase" style="max-width:100%; height:auto;">
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
