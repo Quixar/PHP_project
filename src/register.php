@@ -30,16 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Înregistrare - TourPro</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f7f6; padding: 20px; }
-        .form-container { max-width: 400px; margin: 50px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        h1 { text-align: center; color: #333; }
-        input { width: 100%; padding: 10px; margin-top: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-        .btn-submit { background-color: #007bff; color: white; width: 100%; padding: 10px; border: none; border-radius: 4px; cursor: pointer; margin-top: 20px; font-size: 16px; }
-        .btn-submit:hover { opacity: 0.9; }
-        .error { color: red; text-align: center; margin-bottom: 10px; }
-        .link { display: block; text-align: center; margin-top: 15px; font-size: 14px; }
-    </style>
+    <link rel="stylesheet" href="ui/style_register.css">
 </head>
 <body>
 
